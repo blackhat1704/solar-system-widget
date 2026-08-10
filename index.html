@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Black and White Solar System</title>
+    <title>Minimalist Solar System</title>
     <style>
         body {
             margin: 0;
-            background-color: #000000;
+            background-color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -15,64 +15,30 @@
             font-family: system-ui, -apple-system, sans-serif;
         }
 
-        /* Widget Card Container */
-        .widget-card {
-            position: relative;
-            width: 520px;
-            height: 520px;
-            background: #000000;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.05);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            /* White Technical Grid Background */
-            background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-            background-size: 35px 35px;
-        }
-
-        /* Widget Header Title */
-        .widget-title {
-            position: absolute;
-            top: 15px;
-            left: 20px;
-            font-size: 0.75rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.8);
-            font-weight: 600;
-            z-index: 20;
-        }
-
-        /* Solar System Stage */
+        /* Clean Solar System Stage (No boxes, no grids) */
         .solar-system {
             position: relative;
-            width: 440px;
-            height: 440px;
+            width: 500px;
+            height: 500px;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        /* The Sun (White Glow) */
+        /* The Sun (Black) */
         .sun {
             position: absolute;
-            width: 50px;
-            height: 50px;
-            background: radial-gradient(circle, #ffffff 0%, #cccccc 60%, #888888 100%);
+            width: 44px;
+            height: 44px;
+            background: #000000;
             border-radius: 50%;
-            box-shadow: 0 0 25px rgba(255, 255, 255, 0.8), 0 0 50px rgba(255, 255, 255, 0.3);
             z-index: 10;
         }
 
-        /* Circular Orbits */
+        /* Circular Orbits (Thin Black Lines) */
         .orbit {
             position: absolute;
-            border: 1px dashed rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.25);
             border-radius: 50%;
         }
 
@@ -86,24 +52,23 @@
             animation: orbit-spin linear infinite;
         }
 
-        /* Planet Base */
+        /* Planet Base (Solid Black) */
         .planet {
             position: absolute;
             border-radius: 50%;
             transform: translate(-50%, -50%);
-            background: #ffffff;
-            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.9), 0 0 4px rgba(255,255,255,0.5);
+            background: #000000;
         }
 
         /* Orbit Sizes */
         .orbit-mercury { width: 80px; height: 80px; }
-        .orbit-venus { width: 125px; height: 125px; }
-        .orbit-earth { width: 175px; height: 175px; }
-        .orbit-mars { width: 225px; height: 225px; }
-        .orbit-jupiter { width: 285px; height: 285px; }
-        .orbit-saturn { width: 345px; height: 345px; }
-        .orbit-uranus { width: 395px; height: 395px; }
-        .orbit-neptune { width: 440px; height: 440px; }
+        .orbit-venus { width: 130px; height: 130px; }
+        .orbit-earth { width: 180px; height: 180px; }
+        .orbit-mars { width: 230px; height: 230px; }
+        .orbit-jupiter { width: 300px; height: 300px; }
+        .orbit-saturn { width: 370px; height: 370px; }
+        .orbit-uranus { width: 430px; height: 430px; }
+        .orbit-neptune { width: 480px; height: 480px; }
 
         /* Speeds */
         .c-mercury { animation-duration: 6s; }
@@ -115,38 +80,38 @@
         .c-uranus { animation-duration: 70s; }
         .c-neptune { animation-duration: 90s; }
 
-        /* Planet Sizes (Monochrome Shades) */
-        .mercury { width: 8px; height: 8px; background: #aaaaaa; left: -40px; }
-        .venus { width: 12px; height: 12px; background: #cccccc; left: -62px; }
-        .earth { width: 14px; height: 14px; background: #ffffff; left: -87px; }
-        .mars { width: 10px; height: 10px; background: #999999; left: -112px; }
-        .jupiter { width: 24px; height: 24px; background: #dddddd; left: -142px; }
-        .saturn { width: 20px; height: 20px; background: #bbbbbb; left: -172px; }
+        /* Planet Sizes */
+        .mercury { width: 5px; height: 5px; left: -40px; }
+        .venus { width: 8px; height: 8px; left: -65px; }
+        .earth { width: 10px; height: 10px; left: -90px; }
+        .mars { width: 7px; height: 7px; left: -115px; }
+        .jupiter { width: 18px; height: 18px; left: -150px; }
+        .saturn { width: 15px; height: 15px; left: -185px; }
         
-        /* Saturn Rings */
+        /* Saturn Ring (Black outline) */
         .saturn-ring {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 32px;
-            height: 32px;
-            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            width: 24px;
+            height: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.6);
             border-radius: 50%;
             transform: translate(-50%, -50%) rotate(30deg);
             pointer-events: none;
         }
 
-        .uranus { width: 16px; height: 16px; background: #aaaaaa; left: -197px; }
-        .neptune { width: 15px; height: 15px; background: #777777; left: -220px; }
+        .uranus { width: 12px; height: 12px; left: -215px; }
+        .neptune { width: 11px; height: 11px; left: -240px; }
 
         /* Moon Satellite */
         .moon-orbit {
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 24px;
-            height: 24px;
-            border: 1px dashed rgba(255, 255, 255, 0.3);
+            width: 18px;
+            height: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.2);
             border-radius: 50%;
             transform: translate(-50%, -50%);
             animation: orbit-spin linear infinite;
@@ -154,9 +119,9 @@
         }
         .moon {
             position: absolute;
-            width: 3px;
-            height: 3px;
-            background: #ffffff;
+            width: 2px;
+            height: 2px;
+            background: #000000;
             border-radius: 50%;
             top: 0;
             left: 50%;
@@ -171,67 +136,63 @@
 </head>
 <body>
 
-    <div class="widget-card">
-        <div class="widget-title">Solar System Live</div>
+    <div class="solar-system">
+        <div class="sun"></div>
 
-        <div class="solar-system">
-            <div class="sun"></div>
-
-            <!-- Mercury -->
-            <div class="orbit orbit-mercury"></div>
-            <div class="planet-container c-mercury">
-                <div class="planet mercury"></div>
-            </div>
-
-            <!-- Venus -->
-            <div class="orbit orbit-venus"></div>
-            <div class="planet-container c-venus">
-                <div class="planet venus"></div>
-            </div>
-
-            <!-- Earth + Moon -->
-            <div class="orbit orbit-earth"></div>
-            <div class="planet-container c-earth">
-                <div class="planet earth">
-                    <div class="moon-orbit">
-                        <div class="moon"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mars -->
-            <div class="orbit orbit-mars"></div>
-            <div class="planet-container c-mars">
-                <div class="planet mars"></div>
-            </div>
-
-            <!-- Jupiter -->
-            <div class="orbit orbit-jupiter"></div>
-            <div class="planet-container c-jupiter">
-                <div class="planet jupiter"></div>
-            </div>
-
-            <!-- Saturn + Rings -->
-            <div class="orbit orbit-saturn"></div>
-            <div class="planet-container c-saturn">
-                <div class="planet saturn">
-                    <div class="saturn-ring"></div>
-                </div>
-            </div>
-
-            <!-- Uranus -->
-            <div class="orbit orbit-uranus"></div>
-            <div class="planet-container c-uranus">
-                <div class="planet uranus"></div>
-            </div>
-
-            <!-- Neptune -->
-            <div class="orbit orbit-neptune"></div>
-            <div class="planet-container c-neptune">
-                <div class="planet neptune"></div>
-            </div>
-
+        <!-- Mercury -->
+        <div class="orbit orbit-mercury"></div>
+        <div class="planet-container c-mercury">
+            <div class="planet mercury"></div>
         </div>
+
+        <!-- Venus -->
+        <div class="orbit orbit-venus"></div>
+        <div class="planet-container c-venus">
+            <div class="planet venus"></div>
+        </div>
+
+        <!-- Earth + Moon -->
+        <div class="orbit orbit-earth"></div>
+        <div class="planet-container c-earth">
+            <div class="planet earth">
+                <div class="moon-orbit">
+                    <div class="moon"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mars -->
+        <div class="orbit orbit-mars"></div>
+        <div class="planet-container c-mars">
+            <div class="planet mars"></div>
+        </div>
+
+        <!-- Jupiter -->
+        <div class="orbit orbit-jupiter"></div>
+        <div class="planet-container c-jupiter">
+            <div class="planet jupiter"></div>
+        </div>
+
+        <!-- Saturn + Rings -->
+        <div class="orbit orbit-saturn"></div>
+        <div class="planet-container c-saturn">
+            <div class="planet saturn">
+                <div class="saturn-ring"></div>
+            </div>
+        </div>
+
+        <!-- Uranus -->
+        <div class="orbit orbit-uranus"></div>
+        <div class="planet-container c-uranus">
+            <div class="planet uranus"></div>
+        </div>
+
+        <!-- Neptune -->
+        <div class="orbit orbit-neptune"></div>
+        <div class="planet-container c-neptune">
+            <div class="planet neptune"></div>
+        </div>
+
     </div>
 
 </body>
