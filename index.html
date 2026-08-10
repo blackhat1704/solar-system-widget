@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minimalist Solar System</title>
+    <title>Minimalist Outline Solar System</title>
     <style>
         body {
             margin: 0;
@@ -15,22 +15,23 @@
             font-family: system-ui, -apple-system, sans-serif;
         }
 
-        /* Clean Solar System Stage (No boxes, no grids) */
+        /* Compact Solar System Stage */
         .solar-system {
             position: relative;
-            width: 500px;
-            height: 500px;
+            width: 380px;
+            height: 380px;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        /* The Sun (Black) */
+        /* The Sun (Outline Only) */
         .sun {
             position: absolute;
-            width: 44px;
-            height: 44px;
-            background: #000000;
+            width: 34px;
+            height: 34px;
+            background: #ffffff;
+            border: 2px solid #000000;
             border-radius: 50%;
             z-index: 10;
         }
@@ -38,7 +39,7 @@
         /* Circular Orbits (Thin Black Lines) */
         .orbit {
             position: absolute;
-            border: 1px solid rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(0, 0, 0, 0.2);
             border-radius: 50%;
         }
 
@@ -52,23 +53,24 @@
             animation: orbit-spin linear infinite;
         }
 
-        /* Planet Base (Solid Black) */
+        /* Planet Base (Outline Only, No Black Fill) */
         .planet {
             position: absolute;
             border-radius: 50%;
             transform: translate(-50%, -50%);
-            background: #000000;
+            background: #ffffff;
+            border: 1.5px solid #000000;
         }
 
-        /* Orbit Sizes */
-        .orbit-mercury { width: 80px; height: 80px; }
-        .orbit-venus { width: 130px; height: 130px; }
-        .orbit-earth { width: 180px; height: 180px; }
-        .orbit-mars { width: 230px; height: 230px; }
-        .orbit-jupiter { width: 300px; height: 300px; }
-        .orbit-saturn { width: 370px; height: 370px; }
-        .orbit-uranus { width: 430px; height: 430px; }
-        .orbit-neptune { width: 480px; height: 480px; }
+        /* Compact Orbit Sizes */
+        .orbit-mercury { width: 60px; height: 60px; }
+        .orbit-venus { width: 95px; height: 95px; }
+        .orbit-earth { width: 135px; height: 135px; }
+        .orbit-mars { width: 175px; height: 175px; }
+        .orbit-jupiter { width: 225px; height: 225px; }
+        .orbit-saturn { width: 275px; height: 275px; }
+        .orbit-uranus { width: 320px; height: 320px; }
+        .orbit-neptune { width: 360px; height: 360px; }
 
         /* Speeds */
         .c-mercury { animation-duration: 6s; }
@@ -80,38 +82,38 @@
         .c-uranus { animation-duration: 70s; }
         .c-neptune { animation-duration: 90s; }
 
-        /* Planet Sizes */
-        .mercury { width: 5px; height: 5px; left: -40px; }
-        .venus { width: 8px; height: 8px; left: -65px; }
-        .earth { width: 10px; height: 10px; left: -90px; }
-        .mars { width: 7px; height: 7px; left: -115px; }
-        .jupiter { width: 18px; height: 18px; left: -150px; }
-        .saturn { width: 15px; height: 15px; left: -185px; }
+        /* Scaled-down Planet Sizes */
+        .mercury { width: 4px; height: 4px; left: -30px; }
+        .venus { width: 6px; height: 6px; left: -47px; }
+        .earth { width: 8px; height: 8px; left: -67px; }
+        .mars { width: 5px; height: 5px; left: -87px; }
+        .jupiter { width: 14px; height: 14px; left: -112px; }
+        .saturn { width: 11px; height: 11px; left: -137px; }
         
-        /* Saturn Ring (Black outline) */
+        /* Saturn Ring (Outline) */
         .saturn-ring {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 24px;
-            height: 24px;
-            border: 1px solid rgba(0, 0, 0, 0.6);
-            border-radius: 50%;
-            transform: translate(-50%, -50%) rotate(30deg);
-            pointer-events: none;
-        }
-
-        .uranus { width: 12px; height: 12px; left: -215px; }
-        .neptune { width: 11px; height: 11px; left: -240px; }
-
-        /* Moon Satellite */
-        .moon-orbit {
             position: absolute;
             top: 50%;
             left: 50%;
             width: 18px;
             height: 18px;
-            border: 1px solid rgba(0, 0, 0, 0.2);
+            border: 1px solid #000000;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(30deg);
+            pointer-events: none;
+        }
+
+        .uranus { width: 9px; height: 9px; left: -160px; }
+        .neptune { width: 8px; height: 8px; left: -180px; }
+
+        /* Moon Satellite (Outline) */
+        .moon-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 14px;
+            height: 14px;
+            border: 1px solid rgba(0, 0, 0, 0.3);
             border-radius: 50%;
             transform: translate(-50%, -50%);
             animation: orbit-spin linear infinite;
@@ -121,7 +123,8 @@
             position: absolute;
             width: 2px;
             height: 2px;
-            background: #000000;
+            background: #ffffff;
+            border: 1px solid #000000;
             border-radius: 50%;
             top: 0;
             left: 50%;
